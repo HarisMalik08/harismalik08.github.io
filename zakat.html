@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zakat calculator Pakistan with nisab | Hisab Parchi</title>
+<meta name="description" content="Work out zakat at 2.5% on cash, gold, silver, investments and business stock, after debts, checked against nisab in rupees.">
+<link rel="canonical" href="https://harismalik08.github.io/zakat.html">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="calc.js"></script>
+</head>
+<body>
+<header><a class="brand" href="index.html">Hisab Parchi</a><nav><a href="salary-tax.html">Salary tax</a><a href="electricity-bill.html">Electricity bill</a><a href="zakat.html" aria-current=page>Zakat</a><a href="loan.html">Loan</a><a href="marla.html">Marla</a><a href="gold.html">Gold</a></nav></header>
+<main>
+<h1>Zakat calculator</h1>
+<p class="lead">Add what you own on your zakat date, take off what you must pay soon, and see whether you reach nisab.</p>
+<div class="tool">
+<form id="f" onsubmit="return false">
+<label>Cash and bank balances (Rs)<input class="a" type="number" min="0" inputmode="numeric" value="0" id="cash"></label>
+<label>Gold you own (tola)<input id="goldQty" type="number" min="0" step="any" value="0"></label>
+<label>Today's gold price per tola (Rs)<input id="goldPrice" type="number" min="0" inputmode="numeric" value="0"></label>
+<label>Silver you own (tola)<input id="silverQty" type="number" min="0" step="any" value="0"></label>
+<label>Today's silver price per tola (Rs)<input id="silverPrice" type="number" min="0" inputmode="numeric" value="0"></label>
+<label>Shares, funds and other savings (Rs)<input class="a" type="number" min="0" inputmode="numeric" value="0"></label>
+<label>Business stock at selling value (Rs)<input class="a" type="number" min="0" inputmode="numeric" value="0"></label>
+<label>Money others owe you and you expect back (Rs)<input class="a" type="number" min="0" inputmode="numeric" value="0"></label>
+<label>Debts and bills due now (Rs)<input id="debts" type="number" min="0" inputmode="numeric" value="0"></label>
+<label>Nisab (Rs) <small>government figure for Ramadan 2026; you can change it</small><input id="nisab" type="number" min="0" inputmode="numeric" value="503529"></label>
+</form>
+<section class="slip" aria-live="polite"><h2>Your zakat</h2><table id="out"></table><p class="note" id="msg"></p></section>
+</div>
+<article>
+<h2>What nisab means</h2>
+<p>Nisab is the smallest amount of wealth on which zakat is due. It is traditionally measured as 52.5 tola of silver or 7.5 tola of gold, held for one lunar year. Many scholars advise using the silver measure when you hold a mix of cash and other assets.</p>
+<p>The Government of Pakistan announced Rs 503,529 for 2026. Banks use that figure when deducting zakat from savings accounts on the first of Ramadan. If you calculate on a different date, you can work out nisab yourself: multiply today's price of one tola of silver by 52.5 and type the result in the nisab box.</p>
+<h2>A worked example</h2>
+<p>You hold Rs 1,000,000 in cash and savings and have Rs 100,000 of bills due. Your net wealth is Rs 900,000, which is above nisab. Zakat is 2.5% of Rs 900,000, so you owe Rs 22,500.</p>
+<h2>Questions to take to a scholar</h2>
+<p>Schools of thought differ on jewellery that is worn, on long-term loans, on property bought for resale, and on retirement funds. This calculator does the arithmetic. It does not settle those questions for you.</p>
+<p class="note">Nisab figure as <a href="https://www.thenews.pk/story/1399683-govt-sets-zakat-nisab-at-rs503529-for-2026">reported by The News</a>. A new figure is expected before Ramadan 2027.</p>
+</article>
+<script>
+const $ = id => document.getElementById(id);
+const rs = n => 'Rs ' + Math.round(n).toLocaleString('en-US');
+function run() {
+  const num = el => Math.max(0, +el.value || 0);
+  const gold = num($('goldQty')) * num($('goldPrice')), silver = num($('silverQty')) * num($('silverPrice'));
+  const assets = [...document.querySelectorAll('.a')].reduce((s, el) => s + num(el), gold + silver);
+  const z = Calc.zakat({ assets, debts: num($('debts')), nisab: num($('nisab')) });
+  const row = (a, v, c) => `<tr${c ? ' class="' + c + '"' : ''}><td>${a}</td><td><span>${rs(v)}</span></td></tr>`;
+  $('out').innerHTML = row('Gold', gold) + row('Silver', silver) + row('Everything you own', assets) +
+    row('Less debts due', num($('debts'))) + row('Net wealth', z.net) + row('Zakat due', z.due, 'total');
+  const missing = (num($('goldQty')) && !num($('goldPrice'))) || (num($('silverQty')) && !num($('silverPrice')));
+  $('msg').textContent = missing ? 'Enter the price per tola so your gold or silver is counted.'
+    : z.payable ? 'Your net wealth reaches nisab. Zakat is 2.5% of it.' : 'Your net wealth is below nisab, so no zakat is due on these figures.';
+}
+$('f').addEventListener('input', run); run();
+</script>
+
+</main>
+<footer><nav><a href="about.html">About</a><a href="privacy.html">Privacy policy</a><a href="contact.html">Contact</a></nav>Hisab Parchi gives estimates, not official, legal or religious advice. It is not connected to FBR, NEPRA or any government body.</footer>
+</body>
+</html>

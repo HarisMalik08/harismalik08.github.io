@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Electricity bill calculator Pakistan (home consumers) | Hisab Parchi</title>
+<meta name="description" content="Estimate a home electricity bill in Pakistan by units, with protected, unprotected and lifeline rates, fixed charges and taxes.">
+<link rel="canonical" href="https://harismalik08.github.io/electricity-bill.html">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="calc.js"></script>
+</head>
+<body>
+<header><a class="brand" href="index.html">Hisab Parchi</a><nav><a href="salary-tax.html">Salary tax</a><a href="electricity-bill.html" aria-current=page>Electricity bill</a><a href="zakat.html">Zakat</a><a href="loan.html">Loan</a><a href="marla.html">Marla</a><a href="gold.html">Gold</a></nav></header>
+<main>
+<h1>Home electricity bill calculator</h1>
+<p class="lead">For homes billed by LESCO, IESCO, MEPCO, FESCO, GEPCO, PESCO, HESCO, SEPCO, QESCO, TESCO, HAZECO and K-Electric on a normal meter.</p>
+<div class="tool">
+<form id="f" onsubmit="return false">
+<label>Units used this month (kWh)<input id="units" type="number" min="0" inputmode="numeric" value="250"></label>
+<label>Consumer type<select id="category">
+<option value="unprotected">Unprotected</option>
+<option value="protected">Protected (200 units or less for the last 6 months)</option>
+<option value="lifeline">Lifeline (100 units or less for the last 12 months)</option></select></label>
+<label>Sanctioned load (kW) <small>printed on your bill</small><input id="kw" type="number" min="0" step="0.5" value="2"></label>
+<details><summary>Match your own bill</summary>
+<label>Surcharge per unit (Rs)<input id="surcharge" type="number" step="0.01" value="3.23"></label>
+<label>Fuel and quarterly adjustments per unit (Rs) <small>use a minus sign for a credit</small><input id="adjustment" type="number" step="0.01" value="0"></label>
+<label>Electricity duty (%)<input id="duty" type="number" step="0.1" value="1.5"></label>
+<label>Sales tax (%)<input id="gst" type="number" step="0.1" value="18"></label>
+</details>
+<label>Are you on FBR's active taxpayer list?<select id="filer"><option value="yes">Yes</option><option value="no">No</option></select></label>
+</form>
+<section class="slip" aria-live="polite"><h2>Estimated bill</h2><table id="out"></table><p class="note" id="msg"></p></section>
+</div>
+<article>
+<h2>Rates per unit</h2>
+<div class="scroll"><table>
+<tr><th>Home type and units</th><th>Rs per unit</th><th>Fixed, Rs per kW</th></tr>
+<tr><td>Lifeline, up to 50</td><td>3.95</td><td>none</td></tr>
+<tr><td>Lifeline, 51 to 100</td><td>7.74</td><td>none</td></tr>
+<tr><td>Protected, 1 to 100</td><td>10.54</td><td>200</td></tr>
+<tr><td>Protected, 101 to 200</td><td>13.01</td><td>300</td></tr>
+<tr><td>Unprotected, 1 to 100</td><td>22.44</td><td>275</td></tr>
+<tr><td>Unprotected, 101 to 200</td><td>28.91</td><td>300</td></tr>
+<tr><td>201 to 300</td><td>33.10</td><td>350</td></tr>
+<tr><td>301 to 400</td><td>36.46</td><td>400</td></tr>
+<tr><td>401 to 500</td><td>38.95</td><td>500</td></tr>
+<tr><td>501 to 600</td><td>40.22</td><td>675</td></tr>
+<tr><td>601 to 700</td><td>41.85</td><td>675</td></tr>
+<tr><td>Above 700</td><td>47.20</td><td>675</td></tr>
+</table></div>
+<h2>Why one extra unit can cost thousands</h2>
+<p>A protected home with a 2 kW load pays about Rs 3,641 for 200 units. At 201 units it becomes unprotected and the same house pays about Rs 9,573, using the default charges above. It also stays unprotected until it has again used 200 units or less for six months in a row. If you are close to 200, read your meter a few days before the reading date.</p>
+<h2>How slabs are applied</h2>
+<p>Unprotected homes pay a single rate on every unit: the rate of the slab the month's total lands in. Protected homes pay the first 100 units at Rs 10.54 and only the units above 100 at Rs 13.01.</p>
+<h2>What is not exact here</h2>
+<p>Fuel price and quarterly adjustments change from month to month, so they start at zero. Surcharge, duty and sales tax are common defaults that you should compare with your bill. Time-of-use (peak and off-peak) meters, net metering, arrears and late payment charges are not included.</p>
+<p class="note">Unit rates and fixed charges: <a href="https://nepra.org.pk/tariff/Tariff/Notifications/2026/02%20Feb/S.R.O.%20279(1)2026%20dated%2012-02-2026.pdf">S.R.O. 279(I)/2026</a>, 12 February 2026. Checked 11 December 2026.</p>
+</article>
+<script>
+const $ = id => document.getElementById(id);
+const rs = n => (n < 0 ? '-' : '') + 'Rs ' + Math.round(Math.abs(n)).toLocaleString('en-US');
+const NAMES = { lifeline: 'lifeline', protected: 'protected', unprotected: 'unprotected' };
+// A protected home that crosses 200 units is billed as unprotected, surcharge included.
+const surchargeFor = (units, type, typed) => (type === 'protected' && units > 200 && typed === 0.43) ? 3.23 : typed;
+function run() {
+  const num = id => +$(id).value || 0;
+  const units = Math.max(0, num('units')), chosen = $('category').value;
+  const b = Calc.electricityBill({ units, category: chosen, kw: Math.max(0, num('kw')), surcharge: surchargeFor(units, chosen, num('surcharge')),
+    adjustment: num('adjustment'), duty: num('duty'), gst: num('gst'), filer: $('filer').value === 'yes' });
+  const row = (a, v, c) => `<tr${c ? ' class="' + c + '"' : ''}><td>${a}</td><td><span>${rs(v)}</span></td></tr>`;
+  let html = b.lines.map(l => row(`${l.units} units at ${l.rate.toFixed(2)}`, l.units * l.rate)).join('');
+  html += row('Fixed charge', b.fixed) + row('Surcharge', b.surcharge);
+  if (b.adjustment) html += row('Adjustments', b.adjustment);
+  html += row('Electricity duty', b.duty) + row('Sales tax', b.gst);
+  if (b.incomeTax) html += row('Income tax (not on taxpayer list)', b.incomeTax);
+  $('out').innerHTML = html + row('Total', b.total, 'total');
+  $('msg').textContent = b.category !== chosen
+    ? `${units} units is over the ${NAMES[chosen]} limit, so this is worked out at ${NAMES[b.category]} rates.` : '';
+}
+// Protected homes usually carry a smaller surcharge; update the default when the type changes.
+$('category').addEventListener('change', () => { $('surcharge').value = $('category').value === 'protected' ? 0.43 : 3.23; });
+$('f').addEventListener('input', run); $('f').addEventListener('change', run); run();
+</script>
+
+</main>
+<footer><nav><a href="about.html">About</a><a href="privacy.html">Privacy policy</a><a href="contact.html">Contact</a></nav>Hisab Parchi gives estimates, not official, legal or religious advice. It is not connected to FBR, NEPRA or any government body.</footer>
+</body>
+</html>

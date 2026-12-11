@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tola to gram converter and gold value calculator | Hisab Parchi</title>
+<meta name="description" content="Convert gold weight between tola, grams, masha and ratti, and work out its value by karat at today's rate.">
+<link rel="canonical" href="https://harismalik08.github.io/gold.html">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="calc.js"></script>
+</head>
+<body>
+<header><a class="brand" href="index.html">Hisab Parchi</a><nav><a href="salary-tax.html">Salary tax</a><a href="electricity-bill.html">Electricity bill</a><a href="zakat.html">Zakat</a><a href="loan.html">Loan</a><a href="marla.html">Marla</a><a href="gold.html" aria-current=page>Gold</a></nav></header>
+<main>
+<h1>Gold weight and value</h1>
+<p class="lead">Enter the weight and the 24 karat rate you were quoted today to see what the metal in a piece is worth.</p>
+<div class="tool">
+<form id="f" onsubmit="return false">
+<label>Weight<input id="value" type="number" min="0" step="any" value="1"></label>
+<label>Unit<select id="unit"><option value="tola">tola</option><option value="gram">grams</option><option value="masha">masha</option><option value="ratti">ratti</option></select></label>
+<label>Purity<select id="karat"><option value="24">24 karat</option><option value="22">22 karat</option><option value="21">21 karat</option><option value="18">18 karat</option></select></label>
+<label>Today's 24 karat price per tola (Rs)<input id="price" type="number" min="0" inputmode="numeric" value="0"></label>
+</form>
+<section class="slip" aria-live="polite"><h2>Weight and value</h2><table id="out"></table><p class="note" id="msg"></p></section>
+</div>
+<article>
+<h2>The units</h2>
+<p>One tola is 11.6638 grams. It divides into 12 masha, and each masha into 8 ratti, so there are 96 ratti in a tola.</p>
+<h2>Why a jeweller's figure differs</h2>
+<p>This is the value of the gold content only. A jeweller adds making charges when selling, and usually takes a deduction for stones, solder and wastage when buying back. Ask for each of these separately.</p>
+</article>
+<script>
+const $ = id => document.getElementById(id);
+const fmt = n => n.toLocaleString('en-US', { maximumFractionDigits: 3 });
+function run() {
+  const t = Calc.toTola(Math.max(0, +$('value').value || 0), $('unit').value), price = Math.max(0, +$('price').value || 0);
+  const row = (a, v, c) => `<tr${c ? ' class="' + c + '"' : ''}><td>${a}</td><td><span>${v}</span></td></tr>`;
+  $('out').innerHTML = row('Tola', fmt(t)) + row('Grams', fmt(t * 11.6638)) + row('Masha', fmt(t * 12)) + row('Ratti', fmt(t * 96)) +
+    row('Gold value', 'Rs ' + Math.round(t * price * $('karat').value / 24).toLocaleString('en-US'), 'total');
+  $('msg').textContent = price ? '' : 'Enter the price per tola to see the value.';
+}
+$('f').addEventListener('input', run); run();
+</script>
+
+</main>
+<footer><nav><a href="about.html">About</a><a href="privacy.html">Privacy policy</a><a href="contact.html">Contact</a></nav>Hisab Parchi gives estimates, not official, legal or religious advice. It is not connected to FBR, NEPRA or any government body.</footer>
+</body>
+</html>

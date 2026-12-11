@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marla to square feet converter (kanal, gaz, acre) | Hisab Parchi</title>
+<meta name="description" content="Convert marla, kanal, square feet, square yards and acres, using a 225, 250 or 272.25 square foot marla.">
+<link rel="canonical" href="https://harismalik08.github.io/marla.html">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="calc.js"></script>
+</head>
+<body>
+<header><a class="brand" href="index.html">Hisab Parchi</a><nav><a href="salary-tax.html">Salary tax</a><a href="electricity-bill.html">Electricity bill</a><a href="zakat.html">Zakat</a><a href="loan.html">Loan</a><a href="marla.html" aria-current=page>Marla</a><a href="gold.html">Gold</a></nav></header>
+<main>
+<h1>Marla and kanal converter</h1>
+<p class="lead">A marla is not the same size everywhere, so choose the size used for your plot first.</p>
+<div class="tool">
+<form id="f" onsubmit="return false">
+<label>Area<input id="value" type="number" min="0" step="any" value="5"></label>
+<label>Unit<select id="unit"><option value="marla">marla</option><option value="kanal">kanal</option><option value="sqft">square feet</option><option value="sqyd">square yards (gaz)</option><option value="acre">acres</option></select></label>
+<label>One marla is<select id="marla"><option value="225">225 square feet</option><option value="250">250 square feet</option><option value="272.25">272.25 square feet</option></select></label>
+</form>
+<section class="slip" aria-live="polite"><h2>The same area</h2><table id="out"></table></section>
+</div>
+<article>
+<h2>Why there is more than one marla</h2>
+<p>The traditional revenue marla is 272.25 square feet, or 30.25 square yards. Many housing societies use 225 square feet, and some use 250. On a 5 marla plot the difference between 225 and 272.25 is about 236 square feet, so check the size written in the sale documents or the society's map.</p>
+<h2>Fixed relations</h2>
+<p>One kanal is 20 marla. One square yard (gaz) is 9 square feet. One acre is 43,560 square feet.</p>
+</article>
+<script>
+const $ = id => document.getElementById(id);
+const fmt = n => n.toLocaleString('en-US', { maximumFractionDigits: 3 });
+function run() {
+  const m = +$('marla').value, sq = Calc.toSqft(Math.max(0, +$('value').value || 0), $('unit').value, m);
+  $('out').innerHTML = [['Square feet', sq], ['Square yards (gaz)', sq / 9], ['Marla', sq / m], ['Kanal', sq / (20 * m)], ['Acres', sq / 43560]]
+    .map(r => `<tr><td>${r[0]}</td><td>${fmt(r[1])}</td></tr>`).join('');
+}
+$('f').addEventListener('input', run); run();
+</script>
+
+</main>
+<footer><nav><a href="about.html">About</a><a href="privacy.html">Privacy policy</a><a href="contact.html">Contact</a></nav>Hisab Parchi gives estimates, not official, legal or religious advice. It is not connected to FBR, NEPRA or any government body.</footer>
+</body>
+</html>

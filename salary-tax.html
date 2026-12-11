@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Salary tax calculator Pakistan 2026-27 | Hisab Parchi</title>
+<meta name="description" content="Calculate monthly income tax and take-home pay on a salary in Pakistan for tax year 2026-27, with the full slab table.">
+<link rel="canonical" href="https://harismalik08.github.io/salary-tax.html">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="calc.js"></script>
+</head>
+<body>
+<header><a class="brand" href="index.html">Hisab Parchi</a><nav><a href="salary-tax.html" aria-current=page>Salary tax</a><a href="electricity-bill.html">Electricity bill</a><a href="zakat.html">Zakat</a><a href="loan.html">Loan</a><a href="marla.html">Marla</a><a href="gold.html">Gold</a></nav></header>
+<main>
+<h1>Salary tax calculator, 2026-27</h1>
+<p class="lead">Enter your taxable salary to see the tax for the year, the monthly deduction and what reaches your account.</p>
+<div class="tool">
+<form id="f" onsubmit="return false">
+<label>Taxable salary (Rs)<input id="pay" type="number" min="0" inputmode="numeric" value="200000"></label>
+<label>This amount is<select id="per"><option value="12">per month</option><option value="1">per year</option></select></label>
+<p class="note">Use salary after any exempt allowances. Add bonuses to the yearly figure.</p>
+</form>
+<section class="slip" aria-live="polite"><h2>July 2026 to June 2027</h2><table id="out"></table><p class="note" id="msg"></p></section>
+</div>
+<article>
+<h2>Salaried tax slabs for 2026-27</h2>
+<p>These rates apply when salary is more than 75% of your taxable income. Each rate applies only to the part of your income inside that slab, not to all of it.</p>
+<div class="scroll"><table>
+<tr><th>Yearly taxable income (Rs)</th><th>Tax</th></tr>
+<tr><td>Up to 600,000</td><td>Nil</td></tr>
+<tr><td>600,001 to 1,200,000</td><td>1% above 600,000</td></tr>
+<tr><td>1,200,001 to 2,200,000</td><td>6,000 + 11% above 1,200,000</td></tr>
+<tr><td>2,200,001 to 3,200,000</td><td>116,000 + 20% above 2,200,000</td></tr>
+<tr><td>3,200,001 to 4,100,000</td><td>316,000 + 25% above 3,200,000</td></tr>
+<tr><td>4,100,001 to 5,600,000</td><td>541,000 + 29% above 4,100,000</td></tr>
+<tr><td>5,600,001 to 7,000,000</td><td>976,000 + 32% above 5,600,000</td></tr>
+<tr><td>Above 7,000,000</td><td>1,424,000 + 35% above 7,000,000</td></tr>
+</table></div>
+<h2>A worked example</h2>
+<p>A salary of Rs 200,000 a month is Rs 2,400,000 a year. That falls in the fourth slab. The tax is Rs 116,000 plus 20% of the Rs 200,000 above Rs 2,200,000, which comes to Rs 156,000 a year, or Rs 13,000 a month.</p>
+<h2>What changed from 2025-26</h2>
+<p>The first three slabs are the same. Rates above Rs 2.2 million a year are lower, the 35% rate now starts at Rs 7 million instead of Rs 4.1 million, and the 9% surcharge on salaries above Rs 10 million has ended.</p>
+<h2>Why your payslip may differ</h2>
+<p>Your employer spreads the year's expected tax over the months, so a raise, bonus or mid-year joining changes the monthly deduction. Tax credits, other income and amounts already deducted can also change what you finally owe when you file your return.</p>
+<p class="note">Source: <a href="https://download1.fbr.gov.pk/Docs/20266291261044366FinanceAct2026.pdf">Finance Act 2026</a>, Gazette of Pakistan, 26 June 2026. Checked 11 December 2026.</p>
+</article>
+<script>
+const $ = id => document.getElementById(id);
+const rs = n => 'Rs ' + Math.round(n).toLocaleString('en-US');
+function run() {
+  const yearly = Math.max(0, +$('pay').value || 0) * +$('per').value;
+  const tax = Calc.salaryTax(yearly, '2026-27'), before = Calc.salaryTax(yearly, '2025-26');
+  const slab = Calc.salarySlab(yearly, '2026-27');
+  const row = (a, b, c) => `<tr${c ? ' class="' + c + '"' : ''}><td>${a}</td><td><span>${b}</span></td></tr>`;
+  $('out').innerHTML = row('Salary for the year', rs(yearly)) + row('Highest rate reached', Math.round(slab.rate * 100) + '%') +
+    row('Tax for the year', rs(tax)) + row('Tax each month', rs(tax / 12), 'total') +
+    row('Take-home each month', rs((yearly - tax) / 12));
+  const saved = before - tax;
+  $('msg').textContent = saved >= 1 ? `You pay ${rs(saved)} less this year than under the 2025-26 rates.`
+    : 'Your tax is the same as under the 2025-26 rates.';
+}
+$('f').addEventListener('input', run); run();
+</script>
+
+</main>
+<footer><nav><a href="about.html">About</a><a href="privacy.html">Privacy policy</a><a href="contact.html">Contact</a></nav>Hisab Parchi gives estimates, not official, legal or religious advice. It is not connected to FBR, NEPRA or any government body.</footer>
+</body>
+</html>

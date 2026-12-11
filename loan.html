@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loan instalment calculator Pakistan | Hisab Parchi</title>
+<meta name="description" content="Work out the monthly instalment, total payment and total markup on a car, home or personal loan.">
+<link rel="canonical" href="https://harismalik08.github.io/loan.html">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="calc.js"></script>
+</head>
+<body>
+<header><a class="brand" href="index.html">Hisab Parchi</a><nav><a href="salary-tax.html">Salary tax</a><a href="electricity-bill.html">Electricity bill</a><a href="zakat.html">Zakat</a><a href="loan.html" aria-current=page>Loan</a><a href="marla.html">Marla</a><a href="gold.html">Gold</a></nav></header>
+<main>
+<h1>Loan instalment calculator</h1>
+<p class="lead">See the monthly payment and, just as important, how much you pay on top of what you borrow.</p>
+<div class="tool">
+<form id="f" onsubmit="return false">
+<label>Amount borrowed (Rs)<input id="amount" type="number" min="0" inputmode="numeric" value="1000000"></label>
+<label>Yearly markup rate (%)<input id="rate" type="number" min="0" step="0.1" value="18"></label>
+<label>Term (months)<input id="months" type="number" min="1" step="1" value="36"></label>
+</form>
+<section class="slip" aria-live="polite"><h2>Your repayment</h2><table id="out"></table><p class="note">Fees, insurance and takaful are not included. Ask your bank for them.</p></section>
+</div>
+<article>
+<h2>How the figure is worked out</h2>
+<p>This uses a reducing balance. Each month, markup is charged only on what you still owe, and the rest of your instalment pays off the loan. Early instalments are mostly markup and later ones mostly principal.</p>
+<h2>Flat rate is not the same</h2>
+<p>Some shops and dealers quote a flat rate, charged on the full amount for the whole term. A flat rate costs much more than the same number on a reducing balance, so ask which one you are being offered and compare total payments.</p>
+<h2>Longer is not cheaper</h2>
+<p>A longer term lowers the monthly payment but raises the total markup. Try 36 and 60 months above and compare the last two lines.</p>
+</article>
+<script>
+const $ = id => document.getElementById(id);
+const rs = n => 'Rs ' + Math.round(n).toLocaleString('en-US');
+function run() {
+  const p = Math.max(0, +$('amount').value || 0), r = Math.max(0, +$('rate').value || 0), n = Math.max(1, Math.round(+$('months').value || 1));
+  const m = Calc.instalment(p, r, n);
+  const row = (a, v, c) => `<tr${c ? ' class="' + c + '"' : ''}><td>${a}</td><td><span>${rs(v)}</span></td></tr>`;
+  $('out').innerHTML = row('Monthly instalment', m, 'total') + row('Total you pay', m * n) + row('Markup on top of the loan', m * n - p);
+}
+$('f').addEventListener('input', run); run();
+</script>
+
+</main>
+<footer><nav><a href="about.html">About</a><a href="privacy.html">Privacy policy</a><a href="contact.html">Contact</a></nav>Hisab Parchi gives estimates, not official, legal or religious advice. It is not connected to FBR, NEPRA or any government body.</footer>
+</body>
+</html>
