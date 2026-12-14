@@ -47,7 +47,7 @@
   share.className = 'button share';
   share.target = '_blank';
   share.rel = 'noopener';
-  share.textContent = 'Share on WhatsApp';
+  share.textContent = document.documentElement.lang === 'ur' ? 'واٹس ایپ پر بھیجیں' : 'Share on WhatsApp';
   slip.appendChild(share);
 
   // On phones the result sits below the form, so keep the total in view while typing.
