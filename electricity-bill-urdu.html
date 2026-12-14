@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بجلی بل کیلکولیٹر پاکستان (گھریلو صارفین) | حساب پرچی</title>
+<meta name="description" content="پاکستان میں یونٹس کے حساب سے گھریلو بجلی بل کا تخمینہ، پروٹیکٹڈ، ان پروٹیکٹڈ اور لائف لائن نرخ، فکسڈ چارجز اور ٹیکسوں کے ساتھ۔">
+<meta property="og:title" content="بجلی بل کیلکولیٹر پاکستان (گھریلو صارفین)">
+<meta property="og:description" content="پاکستان میں یونٹس کے حساب سے گھریلو بجلی بل کا تخمینہ، پروٹیکٹڈ، ان پروٹیکٹڈ اور لائف لائن نرخ، فکسڈ چارجز اور ٹیکسوں کے ساتھ۔">
+<meta property="og:url" content="https://harismalik08.github.io/electricity-bill-urdu.html">
+<meta name="theme-color" content="#171a4a">
+<link rel="canonical" href="https://harismalik08.github.io/electricity-bill-urdu.html">
+<link rel="alternate" hreflang="en" href="https://harismalik08.github.io/electricity-bill.html">
+<link rel="alternate" hreflang="ur" href="https://harismalik08.github.io/electricity-bill-urdu.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' aria-hidden='true'><path fill='%23ffc53d' d='M6 2h20v28l-4-3-3 3-3-3-3 3-3-3-4 3z'/><path stroke='%23171a4a' stroke-width='2.6' stroke-linecap='round' d='M11 9h10M11 15h10M11 21h5'/></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css?v=548d54b1">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4511324000799377" crossorigin="anonymous"></script>
+<script src="calc.js?v=548d54b1"></script>
+<script src="lang.js?v=548d54b1"></script>
+</head>
+<body class="p-electricity-bill" style="--accent:#a85400">
+<header><div class="wrap"><a class="brand" href="index-urdu.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#ffc53d" d="M6 2h20v28l-4-3-3 3-3-3-3 3-3-3-4 3z"/><path stroke="#171a4a" stroke-width="2.6" stroke-linecap="round" d="M11 9h10M11 15h10M11 21h5"/></svg>حساب پرچی</a><a class="lang" href="electricity-bill.html" lang="en" hreflang="en">English</a><nav><a href="salary-tax-urdu.html">تنخواہ ٹیکس</a><a href="electricity-bill-urdu.html" aria-current=page>بجلی کا بل</a><a href="zakat-urdu.html">زکوٰۃ</a><a href="loan-urdu.html">قرض</a><a href="marla-urdu.html">مرلہ</a><a href="gold-urdu.html">سونا</a></nav></div></header>
+<main>
+<div class="band"><div class="wrap"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 10-13h-7z"/></svg><h1>گھریلو بجلی بل کیلکولیٹر</h1><p>ان گھروں کے لیے جنہیں LESCO، IESCO، MEPCO، FESCO، GEPCO، PESCO، HESCO، SEPCO، QESCO، TESCO، HAZECO اور K-Electric عام میٹر پر بل بھیجتے ہیں۔</p></div></div>
+<div class="wrap">
+<div class="tool">
+<form id="f" onsubmit="return false">
+<label>اس ماہ استعمال شدہ یونٹ (kWh)<input id="units" data-chips="100,200,300,500" type="number" min="0" inputmode="numeric" value="250"></label>
+<label>صارف کی قسم<select id="category">
+<option value="unprotected">ان پروٹیکٹڈ</option>
+<option value="protected">پروٹیکٹڈ (پچھلے 6 ماہ 200 یا اس سے کم یونٹ)</option>
+<option value="lifeline">لائف لائن (پچھلے 12 ماہ 100 یا اس سے کم یونٹ)</option></select></label>
+<label>منظور شدہ لوڈ (kW) <small>آپ کے بل پر چھپا ہوتا ہے</small><input id="kw" data-chips="1,2,3,5" type="number" min="0" step="0.5" value="2"></label>
+<details><summary>اپنے بل سے ملائیں</summary>
+<label>فی یونٹ سرچارج (روپے)<input id="surcharge" type="number" step="0.01" value="3.23"></label>
+<label>فی یونٹ فیول اور سہ ماہی ایڈجسٹمنٹ (روپے) <small>رعایت کے لیے منفی کا نشان لگائیں</small><input id="adjustment" type="number" step="0.01" value="0"></label>
+<label>الیکٹرسٹی ڈیوٹی (%)<input id="duty" type="number" step="0.1" value="1.5"></label>
+<label>سیلز ٹیکس (%)<input id="gst" type="number" step="0.1" value="18"></label>
+</details>
+<label>کیا آپ FBR کی ایکٹو ٹیکس پیئر لسٹ میں ہیں؟<select id="filer"><option value="yes">جی ہاں</option><option value="no">نہیں</option></select></label>
+</form>
+<section class="slip" aria-live="polite"><h2>تخمینی بل</h2><table id="out"></table><p class="note" id="msg"></p></section>
+</div>
+<article>
+<h2>فی یونٹ نرخ</h2>
+<div class="scroll"><table>
+<tr><th>گھر کی قسم اور یونٹ</th><th>روپے فی یونٹ</th><th>فکسڈ چارج، روپے فی kW</th></tr>
+<tr><td>لائف لائن، 50 تک</td><td>3.95</td><td>کوئی نہیں</td></tr>
+<tr><td>لائف لائن، 51 سے 100</td><td>7.74</td><td>کوئی نہیں</td></tr>
+<tr><td>پروٹیکٹڈ، 1 سے 100</td><td>10.54</td><td>200</td></tr>
+<tr><td>پروٹیکٹڈ، 101 سے 200</td><td>13.01</td><td>300</td></tr>
+<tr><td>ان پروٹیکٹڈ، 1 سے 100</td><td>22.44</td><td>275</td></tr>
+<tr><td>ان پروٹیکٹڈ، 101 سے 200</td><td>28.91</td><td>300</td></tr>
+<tr><td>201 سے 300</td><td>33.10</td><td>350</td></tr>
+<tr><td>301 سے 400</td><td>36.46</td><td>400</td></tr>
+<tr><td>401 سے 500</td><td>38.95</td><td>500</td></tr>
+<tr><td>501 سے 600</td><td>40.22</td><td>675</td></tr>
+<tr><td>601 سے 700</td><td>41.85</td><td>675</td></tr>
+<tr><td>700 سے زیادہ</td><td>47.20</td><td>675</td></tr>
+</table></div>
+<h2>ایک اضافی یونٹ ہزاروں کا کیوں پڑ سکتا ہے</h2>
+<p>2 kW لوڈ والا پروٹیکٹڈ گھر 200 یونٹ پر تقریباً 3,641 روپے دیتا ہے۔ 201 یونٹ پر وہ ان پروٹیکٹڈ ہو جاتا ہے اور اوپر والے طے شدہ چارجز کے ساتھ وہی گھر تقریباً 9,573 روپے دیتا ہے۔ وہ اس وقت تک ان پروٹیکٹڈ رہتا ہے جب تک مسلسل چھ ماہ دوبارہ 200 یا اس سے کم یونٹ استعمال نہ کرے۔ اگر آپ 200 کے قریب ہیں تو ریڈنگ کی تاریخ سے چند دن پہلے اپنا میٹر دیکھ لیں۔</p>
+<h2>سلیب کیسے لگتے ہیں</h2>
+<p>ان پروٹیکٹڈ گھر ہر یونٹ پر ایک ہی نرخ دیتے ہیں: اس سلیب کا نرخ جس میں مہینے کے کل یونٹ آتے ہیں۔ پروٹیکٹڈ گھر پہلے 100 یونٹ 10.54 روپے پر اور صرف 100 سے اوپر والے یونٹ 13.01 روپے پر دیتے ہیں۔</p>
+<h2>یہاں کیا بالکل درست نہیں</h2>
+<p>فیول پرائس اور سہ ماہی ایڈجسٹمنٹ ہر ماہ بدلتی ہیں، اس لیے وہ صفر سے شروع ہوتی ہیں۔ سرچارج، ڈیوٹی اور سیلز ٹیکس عام طے شدہ قدریں ہیں جنہیں آپ کو اپنے بل سے ملا لینا چاہیے۔ ٹائم آف یوز (پیک اور آف پیک) میٹر، نیٹ میٹرنگ، بقایا جات اور لیٹ پیمنٹ چارجز شامل نہیں۔</p>
+<h2>عام یونٹس پر تخمینی بل</h2>
+<p>2 kW منظور شدہ لوڈ والے گھر کے لیے جو ایکٹو ٹیکس پیئر لسٹ میں ہو، کیلکولیٹر کے طے شدہ سرچارج، الیکٹرسٹی ڈیوٹی اور سیلز ٹیکس کے ساتھ، اور فیول یا سہ ماہی ایڈجسٹمنٹ کے بغیر۔ آپ کا اصل بل ان ماہانہ چارجز کی وجہ سے مختلف ہوگا۔</p>
+<div class="scroll"><table>
+<tr><th>مہینے کے یونٹ</th><th>گھر کی قسم</th><th>تخمینی بل (روپے)</th></tr>
+<tr><td>50</td><td>پروٹیکٹڈ</td><td>1,136</td></tr>
+<tr><td>100</td><td>پروٹیکٹڈ</td><td>1,792</td></tr>
+<tr><td>150</td><td>پروٹیکٹڈ</td><td>2,836</td></tr>
+<tr><td>200</td><td>پروٹیکٹڈ</td><td>3,641</td></tr>
+<tr><td>100</td><td>ان پروٹیکٹڈ</td><td>3,728</td></tr>
+<tr><td>200</td><td>ان پروٹیکٹڈ</td><td>8,406</td></tr>
+<tr><td>201</td><td>ان پروٹیکٹڈ</td><td>9,573</td></tr>
+<tr><td>300</td><td>ان پروٹیکٹڈ</td><td>13,875</td></tr>
+<tr><td>400</td><td>ان پروٹیکٹڈ</td><td>19,950</td></tr>
+<tr><td>500</td><td>ان پروٹیکٹڈ</td><td>26,429</td></tr>
+<tr><td>700</td><td>ان پروٹیکٹڈ</td><td>39,371</td></tr>
+</table></div>
+<h2>اپنا بل کیسے جانچیں</h2>
+<ol>
+<li>بل پر چھپے استعمال شدہ یونٹ اور منظور شدہ لوڈ دیکھیں اور دونوں لکھیں۔</li>
+<li>بل کے مطابق پروٹیکٹڈ یا ان پروٹیکٹڈ منتخب کریں۔</li>
+<li>«اپنے بل سے ملائیں» کھولیں اور سرچارج، ایڈجسٹمنٹس، ڈیوٹی اور سیلز ٹیکس نقل کریں۔</li>
+<li>اگر کل رقم پھر بھی بہت مختلف ہو تو بقایا جات، لیٹ پیمنٹ چارجز یا اندازے سے لی گئی ریڈنگ دیکھیں، جو اس کیلکولیٹر میں شامل نہیں۔</li>
+</ol>
+<p class="note">یونٹ نرخ اور فکسڈ چارجز: <a href="https://nepra.org.pk/tariff/Tariff/Notifications/2026/02%20Feb/S.R.O.%20279(1)2026%20dated%2012-02-2026.pdf">S.R.O. 279(I)/2026</a>، 12 فروری 2026۔ جانچ کی تاریخ: 11 دسمبر 2026۔</p>
+</article>
+<script>
+const $ = id => document.getElementById(id);
+const rs = n => (n < 0 ? '-' : '') + 'Rs ' + Math.round(Math.abs(n)).toLocaleString('en-US');
+const NAMES = { lifeline: 'lifeline', protected: 'protected', unprotected: 'unprotected' };
+// A protected home that crosses 200 units is billed as unprotected, surcharge included.
+const surchargeFor = (units, type, typed) => (type === 'protected' && units > 200 && typed === 0.43) ? 3.23 : typed;
+function run() {
+  const num = id => +$(id).value || 0;
+  const units = Math.max(0, num('units')), chosen = $('category').value;
+  const b = Calc.electricityBill({ units, category: chosen, kw: Math.max(0, num('kw')), surcharge: surchargeFor(units, chosen, num('surcharge')),
+    adjustment: num('adjustment'), duty: num('duty'), gst: num('gst'), filer: $('filer').value === 'yes' });
+  const row = (a, v, c) => `<tr${c ? ' class="' + c + '"' : ''}><td>${a}</td><td><span>${rs(v)}</span></td></tr>`;
+  let html = b.lines.map(l => row(T('{0} units at {1}', l.units, l.rate.toFixed(2)), l.units * l.rate)).join('');
+  html += row(T('Fixed charge'), b.fixed) + row(T('Surcharge'), b.surcharge);
+  if (b.adjustment) html += row(T('Adjustments'), b.adjustment);
+  html += row(T('Electricity duty'), b.duty) + row(T('Sales tax'), b.gst);
+  if (b.incomeTax) html += row(T('Income tax (not on taxpayer list)'), b.incomeTax);
+  $('out').innerHTML = html + row(T('Total'), b.total, 'total');
+  $('msg').textContent = b.category !== chosen
+    ? T('{0} units is over the {1} limit, so this is worked out at {2} rates.', units, T(NAMES[chosen]), T(NAMES[b.category])) : '';
+}
+// Protected homes usually carry a smaller surcharge; update the default when the type changes.
+$('category').addEventListener('change', () => { $('surcharge').value = $('category').value === 'protected' ? 0.43 : 3.23; });
+$('f').addEventListener('input', run); $('f').addEventListener('change', run); run();
+</script>
+<h2>مزید کیلکولیٹر</h2><ul class="tiles"><li><a href="salary-tax-urdu.html" style="--accent:#08734f"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><circle cx="12" cy="12.5" r="3"/><path d="M7 6V4h10v2"/></svg><strong>میری تنخواہ پر ٹیکس</strong><span>ماہانہ ٹیکس اور ہاتھ میں آنے والی رقم، 2026-27۔</span></a></li><li><a href="zakat-urdu.html" style="--accent:#07697c"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3a9 9 0 1 0 5 12 7.5 7.5 0 0 1-5-12z"/><path d="m18 7 .8 1.8 1.9.2-1.4 1.3.4 1.9-1.7-1-1.7 1 .4-1.9-1.4-1.3 1.9-.2z"/></svg><strong>میری زکوٰۃ</strong><span>نقدی، سونا اور بچت کا نصاب سے موازنہ۔</span></a></li><li><a href="loan-urdu.html" style="--accent:#4a3fb5"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10m14 11V10M10 21v-6h4v6M2 10l10-7 10 7z"/></svg><strong>قرض کی قسط</strong><span>ماہانہ ادائیگی اور کل مارک اپ۔</span></a></li><li><a href="marla-urdu.html" style="--accent:#a8245c"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3zM3 12h18M12 3v18"/></svg><strong>پلاٹ کا رقبہ</strong><span>مرلہ، کنال، مربع فٹ اور گز۔</span></a></li><li><a href="gold-urdu.html" style="--accent:#7d5a00"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 20 3-8h6l3 8zM12 20l3-8h5l2 8zM7 12l3-8h5l3 8z"/></svg><strong>سونے کا وزن اور قیمت</strong><span>تولہ، گرام، ماشہ اور رتی۔</span></a></li></ul></div>
+</main>
+<footer><div class="wrap"><nav><a href="about-urdu.html">ہمارے بارے میں</a><a href="privacy-urdu.html">رازداری کی پالیسی</a><a href="contact-urdu.html">رابطہ</a></nav><p>حساب پرچی تخمینے دیتی ہے، سرکاری، قانونی یا شرعی مشورہ نہیں۔ اس کا FBR، NEPRA یا کسی سرکاری ادارے سے کوئی تعلق نہیں۔</p></div></footer>
+<script src="ui.js?v=548d54b1"></script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -10,15 +10,18 @@
 <meta property="og:url" content="https://harismalik08.github.io/electricity-bill.html">
 <meta name="theme-color" content="#171a4a">
 <link rel="canonical" href="https://harismalik08.github.io/electricity-bill.html">
+<link rel="alternate" hreflang="en" href="https://harismalik08.github.io/electricity-bill.html">
+<link rel="alternate" hreflang="ur" href="https://harismalik08.github.io/electricity-bill-urdu.html">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' aria-hidden='true'><path fill='%23ffc53d' d='M6 2h20v28l-4-3-3 3-3-3-3 3-3-3-4 3z'/><path stroke='%23171a4a' stroke-width='2.6' stroke-linecap='round' d='M11 9h10M11 15h10M11 21h5'/></svg>">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=8be4481a">
+<link rel="stylesheet" href="style.css?v=548d54b1">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4511324000799377" crossorigin="anonymous"></script>
-<script src="calc.js?v=8be4481a"></script>
+<script src="calc.js?v=548d54b1"></script>
+<script src="lang.js?v=548d54b1"></script>
 </head>
 <body class="p-electricity-bill" style="--accent:#a85400">
-<header lang="en"><div class="wrap"><a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#ffc53d" d="M6 2h20v28l-4-3-3 3-3-3-3 3-3-3-4 3z"/><path stroke="#171a4a" stroke-width="2.6" stroke-linecap="round" d="M11 9h10M11 15h10M11 21h5"/></svg>Hisab Parchi</a><nav><a href="salary-tax.html">Salary tax</a><a href="electricity-bill.html" aria-current=page>Electricity bill</a><a href="zakat.html">Zakat</a><a href="loan.html">Loan</a><a href="marla.html">Marla</a><a href="gold.html">Gold</a></nav></div></header>
+<header><div class="wrap"><a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#ffc53d" d="M6 2h20v28l-4-3-3 3-3-3-3 3-3-3-4 3z"/><path stroke="#171a4a" stroke-width="2.6" stroke-linecap="round" d="M11 9h10M11 15h10M11 21h5"/></svg>Hisab Parchi</a><a class="lang" href="electricity-bill-urdu.html" lang="ur" hreflang="ur">اردو</a><nav><a href="salary-tax.html">Salary tax</a><a href="electricity-bill.html" aria-current=page>Electricity bill</a><a href="zakat.html">Zakat</a><a href="loan.html">Loan</a><a href="marla.html">Marla</a><a href="gold.html">Gold</a></nav></div></header>
 <main>
 <div class="band"><div class="wrap"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 10-13h-7z"/></svg><h1>Home electricity bill calculator</h1><p>For homes billed by LESCO, IESCO, MEPCO, FESCO, GEPCO, PESCO, HESCO, SEPCO, QESCO, TESCO, HAZECO and K-Electric on a normal meter.</p></div></div>
 <div class="wrap">
@@ -100,14 +103,14 @@ function run() {
   const b = Calc.electricityBill({ units, category: chosen, kw: Math.max(0, num('kw')), surcharge: surchargeFor(units, chosen, num('surcharge')),
     adjustment: num('adjustment'), duty: num('duty'), gst: num('gst'), filer: $('filer').value === 'yes' });
   const row = (a, v, c) => `<tr${c ? ' class="' + c + '"' : ''}><td>${a}</td><td><span>${rs(v)}</span></td></tr>`;
-  let html = b.lines.map(l => row(`${l.units} units at ${l.rate.toFixed(2)}`, l.units * l.rate)).join('');
-  html += row('Fixed charge', b.fixed) + row('Surcharge', b.surcharge);
-  if (b.adjustment) html += row('Adjustments', b.adjustment);
-  html += row('Electricity duty', b.duty) + row('Sales tax', b.gst);
-  if (b.incomeTax) html += row('Income tax (not on taxpayer list)', b.incomeTax);
-  $('out').innerHTML = html + row('Total', b.total, 'total');
+  let html = b.lines.map(l => row(T('{0} units at {1}', l.units, l.rate.toFixed(2)), l.units * l.rate)).join('');
+  html += row(T('Fixed charge'), b.fixed) + row(T('Surcharge'), b.surcharge);
+  if (b.adjustment) html += row(T('Adjustments'), b.adjustment);
+  html += row(T('Electricity duty'), b.duty) + row(T('Sales tax'), b.gst);
+  if (b.incomeTax) html += row(T('Income tax (not on taxpayer list)'), b.incomeTax);
+  $('out').innerHTML = html + row(T('Total'), b.total, 'total');
   $('msg').textContent = b.category !== chosen
-    ? `${units} units is over the ${NAMES[chosen]} limit, so this is worked out at ${NAMES[b.category]} rates.` : '';
+    ? T('{0} units is over the {1} limit, so this is worked out at {2} rates.', units, T(NAMES[chosen]), T(NAMES[b.category])) : '';
 }
 // Protected homes usually carry a smaller surcharge; update the default when the type changes.
 $('category').addEventListener('change', () => { $('surcharge').value = $('category').value === 'protected' ? 0.43 : 3.23; });
@@ -116,7 +119,7 @@ $('f').addEventListener('input', run); $('f').addEventListener('change', run); r
 
 <h2>More calculators</h2><ul class="tiles"><li><a href="salary-tax.html" style="--accent:#08734f"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><circle cx="12" cy="12.5" r="3"/><path d="M7 6V4h10v2"/></svg><strong>Tax on my salary</strong><span>Monthly tax and take-home pay, 2026-27.</span></a></li><li><a href="zakat.html" style="--accent:#07697c"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3a9 9 0 1 0 5 12 7.5 7.5 0 0 1-5-12z"/><path d="m18 7 .8 1.8 1.9.2-1.4 1.3.4 1.9-1.7-1-1.7 1 .4-1.9-1.4-1.3 1.9-.2z"/></svg><strong>My zakat</strong><span>Cash, gold and savings checked against nisab.</span></a></li><li><a href="loan.html" style="--accent:#4a3fb5"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10m14 11V10M10 21v-6h4v6M2 10l10-7 10 7z"/></svg><strong>Loan instalment</strong><span>Monthly payment and the total markup.</span></a></li><li><a href="marla.html" style="--accent:#a8245c"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3zM3 12h18M12 3v18"/></svg><strong>Plot size</strong><span>Marla, kanal, square feet and gaz.</span></a></li><li><a href="gold.html" style="--accent:#7d5a00"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 20 3-8h6l3 8zM12 20l3-8h5l2 8zM7 12l3-8h5l3 8z"/></svg><strong>Gold weight and value</strong><span>Tola, grams, masha and ratti.</span></a></li></ul></div>
 </main>
-<footer lang="en"><div class="wrap"><nav><a href="about.html">About</a><a href="privacy.html">Privacy policy</a><a href="contact.html">Contact</a></nav><p>Hisab Parchi gives estimates, not official, legal or religious advice. It is not connected to FBR, NEPRA or any government body.</p></div></footer>
-<script src="ui.js?v=8be4481a"></script>
+<footer><div class="wrap"><nav><a href="about.html">About</a><a href="privacy.html">Privacy policy</a><a href="contact.html">Contact</a></nav><p>Hisab Parchi gives estimates, not official, legal or religious advice. It is not connected to FBR, NEPRA or any government body.</p></div></footer>
+<script src="ui.js?v=548d54b1"></script>
 </body>
 </html>

@@ -106,13 +106,19 @@ footer a{color:#fff}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
+.lang{order:0;padding:6px 16px;border:2px solid var(--sun);border-radius:99px;color:var(--sun);text-decoration:none;font:700 15px/1.6 'Noto Nastaliq Urdu','Figtree',sans-serif}
+.lang:hover{background:var(--sun);color:var(--night)}
+.lang[lang=en]{font-family:var(--body)}
+
 /* Urdu pages */
-[lang=ur]{font-family:'Noto Nastaliq Urdu',serif;line-height:2.2}
-[lang=ur] :is(h1,h2,h3,input,button,.button){font-family:'Noto Nastaliq Urdu',serif;letter-spacing:0;line-height:1.9}
+[lang=ur] body{font-family:'Noto Nastaliq Urdu',serif;line-height:2.2}
+[lang=ur] :is(h1,h2,h3,input,select,button,.button,strong,.brand,dd){font-family:'Noto Nastaliq Urdu',serif;letter-spacing:0;line-height:1.9}
 [lang=ur] .band h1{font-size:clamp(30px,5vw,44px)}
-[lang=ur] :is(input,bdi){font-family:var(--body);direction:ltr}
-[lang=ur] input{text-align:right}
+[lang=ur] .hero h1{font-size:clamp(30px,5vw,48px);line-height:1.8}
+[lang=ur] :is(input,dd){font-family:var(--body);direction:ltr;text-align:right}
+[dir=rtl] .brand{margin-right:0;margin-inline-end:auto}
 [dir=rtl] :is(th,td){text-align:right}
 [dir=rtl] :is(td:last-child,th:last-child){text-align:left;padding-left:0;padding-right:12px}
+[dir=rtl] .slip td:last-child{direction:ltr}
 [dir=rtl] .slip tr.total td:first-child{border-radius:0 14px 14px 0}
 [dir=rtl] .slip tr.total td:last-child{border-radius:14px 0 0 14px;padding:16px 14px}

@@ -3,9 +3,9 @@
   // 250000 -> "2.5 lakh", the way amounts are read in Pakistan.
   function words(n) {
     const f = v => +v.toFixed(2);
-    if (n >= 1e7) return 'Rs ' + f(n / 1e7) + ' crore';
-    if (n >= 1e5) return 'Rs ' + f(n / 1e5) + ' lakh';
-    if (n >= 1e3) return 'Rs ' + f(n / 1e3) + ' thousand';
+    if (n >= 1e7) return 'Rs ' + f(n / 1e7) + ' ' + T('crore');
+    if (n >= 1e5) return 'Rs ' + f(n / 1e5) + ' ' + T('lakh');
+    if (n >= 1e3) return 'Rs ' + f(n / 1e3) + ' ' + T('thousand');
     return '';
   }
 
@@ -47,7 +47,7 @@
   share.className = 'button share';
   share.target = '_blank';
   share.rel = 'noopener';
-  share.textContent = document.documentElement.lang === 'ur' ? 'واٹس ایپ پر بھیجیں' : 'Share on WhatsApp';
+  share.textContent = T('Share on WhatsApp');
   slip.appendChild(share);
 
   // On phones the result sits below the form, so keep the total in view while typing.
