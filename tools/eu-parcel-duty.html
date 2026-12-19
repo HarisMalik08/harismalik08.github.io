@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EU €3 parcel duty calculator: why did I pay extra?</title>
+<meta name="description" content="Free calculator for the EU temporary €3 customs duty on parcels up to €150 from outside the EU, in force since 1 July 2026.">
+<meta property="og:title" content="EU €3 parcel duty calculator: why did I pay extra?">
+<meta property="og:description" content="Free calculator for the EU temporary €3 customs duty on parcels up to €150 from outside the EU, in force since 1 July 2026.">
+<link rel="canonical" href="https://harismalik08.github.io/tools/eu-parcel-duty.html">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="tools.css?v=7023ae2a">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4511324000799377" crossorigin="anonymous"></script>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="index.html">Parchi Tools</a><a href="eu-parcel-duty.html" aria-current=page>EU parcel duty</a><a href="medicaid-hours.html">Medicaid hours</a><a href="photo-resizer.html">Photo resizer</a><a href="electricity-2027.html">Bijli 2027</a></div></header>
+<main>
+<div class="hero"><div class="wrap"><h1>Why did my parcel cost extra?</h1><p>Since 1 July 2026 the EU charges a temporary €3 duty on small parcels from outside the EU, for each kind of goods inside.</p></div></div>
+<div class="wrap">
+<div class="bench"><div class="panel"><form id="eu" onsubmit="return false">
+<h2>What was in the parcel?</h2><div class="chips" id="kinds"><button type="button" aria-pressed="false">T-shirts</button><button type="button" aria-pressed="false">Trousers</button><button type="button" aria-pressed="false">Shoes</button><button type="button" aria-pressed="false">Dresses</button><button type="button" aria-pressed="false">Phone cases</button><button type="button" aria-pressed="false">Chargers and cables</button><button type="button" aria-pressed="false">Earphones</button><button type="button" aria-pressed="false">Watches</button><button type="button" aria-pressed="false">Jewellery</button><button type="button" aria-pressed="false">Bags</button><button type="button" aria-pressed="false">Toys</button><button type="button" aria-pressed="false">Cosmetics</button><button type="button" aria-pressed="false">Kitchen items</button><button type="button" aria-pressed="false">Home decor</button></div>
+<label for="other">Other kinds of item not listed</label><input id="other" type="number" min="0" max="30" value="0" inputmode="numeric">
+<div class="row"><div><label for="value">Value of goods (€)</label><input id="value" type="number" min="0" step="0.01" value="30" inputmode="decimal"></div>
+<div><label for="date">Order date</label><input id="date" type="date"></div></div>
+<label for="origin">Sent from</label><select id="origin"><option value="out">Outside the EU (for example China, UK or USA)</option><option value="eu">Inside the EU</option></select>
+<label for="paid">Extra amount you were charged (€, optional)</label><input id="paid" type="number" min="0" step="0.01" inputmode="decimal">
+</form></div><div><section class="slip" id="slip" aria-live="polite"><h2>Estimated EU duty</h2><p class="big" id="total"></p><p id="say"></p><table id="lines"></table><p id="verdict"></p></section><div class="actions"><button type="button" id="share">Send on WhatsApp</button><button type="button" id="copy" class="soft">Copy result</button><button type="button" id="print" class="soft">Print</button></div></div></div><article>
+<h2>How the €3 duty is counted</h2>
+<p>The duty is charged per type of item, based on customs classification, not on how many you bought. The <a href="https://commission.europa.eu/news-and-media/news/ensuring-fairness-and-safety-eur3-customs-duty-low-value-parcels-2026-06-29_en">European Commission's examples</a>: five T-shirts cost €3; three T-shirts and a watch cost €6.</p>
+<p class="warn">This is an estimate. Customs classification is finer than the buttons above: two garments that look alike can fall under different codes and be counted twice.</p>
+<h2>Who has to pay it?</h2>
+<p>The <a href="https://taxation-customs.ec.europa.eu/news/guidance-and-legal-text-temporary-flat-fee-low-value-imports-which-will-apply-until-1-july-2028-2026-06-08_en">Commission's guidance</a> puts it on the declarant, normally the seller or importer, and says it is not a tax on consumers; buyers pay it directly only in rare cases. A seller may still build it into the price. If a courier asks you for money, ask for an itemised breakdown before assuming it is this duty.</p>
+<h2>What can be on top</h2>
+<p>VAT, a carrier's own handling charge and national fees are separate from this duty and are not calculated here. The Commission has also proposed an EU handling fee; check the current position before relying on any amount for it.</p>
+<h2>Common questions</h2><details><summary>Does quantity matter?</summary><p>No. Ten identical items of one kind count once.</p></details><details><summary>What about a parcel worth more than €150?</summary><p>The flat €3 does not apply. Normal customs duties apply, which depend on the goods.</p></details><details><summary>How long does this last?</summary><p>Until 1 July 2028, after which normal customs duties apply.</p></details><details><summary>Can I get it back if I return the goods?</summary><p>The official pages we checked do not say. Ask the seller.</p></details>
+<p class="note">Sources: <a href="https://commission.europa.eu/news-and-media/news/ensuring-fairness-and-safety-eur3-customs-duty-low-value-parcels-2026-06-29_en">Commission news, 29 June 2026</a> and <a href="https://taxation-customs.ec.europa.eu/news/guidance-and-legal-text-temporary-flat-fee-low-value-imports-which-will-apply-until-1-july-2028-2026-06-08_en">Commission guidance</a>. Checked 20 December 2026.</p></article>
+</div>
+</main>
+<footer><div class="wrap"><a href="about.html">About</a><a href="privacy.html">Privacy policy</a><a href="../contact.html">Contact</a><a href="../index.html">Pakistan calculators</a>
+<p>Free, independent tools. Not connected to any government, court or commission. Results are estimates, not legal, medical or financial advice.</p></div></footer>
+<script src="logic.js?v=7023ae2a"></script><script src="tools.js?v=7023ae2a"></script>
+</body>
+</html>

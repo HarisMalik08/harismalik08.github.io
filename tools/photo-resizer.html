@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Resize a photo or CNIC under 25 KB or 30 KB (FPSC, PPSC)</title>
+<meta name="description" content="Fit a photo, CNIC or signature under a job form's KB limit on your phone. Nothing is uploaded.">
+<meta property="og:title" content="Resize a photo or CNIC under 25 KB or 30 KB (FPSC, PPSC)">
+<meta property="og:description" content="Fit a photo, CNIC or signature under a job form's KB limit on your phone. Nothing is uploaded.">
+<link rel="canonical" href="https://harismalik08.github.io/tools/photo-resizer.html">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="tools.css?v=7023ae2a">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4511324000799377" crossorigin="anonymous"></script>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="index.html">Parchi Tools</a><a href="eu-parcel-duty.html">EU parcel duty</a><a href="medicaid-hours.html">Medicaid hours</a><a href="photo-resizer.html" aria-current=page>Photo resizer</a><a href="electricity-2027.html">Bijli 2027</a></div></header>
+<main>
+<div class="hero"><div class="wrap"><h1>Make your photo small enough for the form</h1><p>Choose a picture, drag it into the frame and download a JPG under the limit. It never leaves your device.</p></div></div>
+<div class="wrap">
+<div class="bench"><div class="panel"><div id="photo"><label for="preset">What do you need?</label><select id="preset"><option value="fpsc">FPSC photo (under 30 KB)</option><option value="ppsc">PPSC photo (under 25 KB)</option><option value="ppsccnic">PPSC CNIC front (under 25 KB)</option><option value="sign">Signature (set your own size)</option><option value="custom">Any other form</option></select>
+<div class="row"><div><label for="kb">Max KB</label><input id="kb" type="number" value="30" min="5"></div><div><label for="w">Width (px)</label><input id="w" type="number" value="413"></div><div><label for="h">Height (px)</label><input id="h" type="number" value="531"></div></div>
+<label for="file">Your picture</label><input id="file" type="file" accept="image/*">
+<div id="editor" hidden><p class="note">Drag to place. The dashed frame is what you will get.</p><canvas id="view"></canvas><label for="zoom">Zoom</label><input id="zoom" type="range" min="1" max="4" step="0.01" value="1">
+<div class="actions"><button type="button" id="rotate" class="soft">Rotate</button><button type="button" id="go">Make my file</button></div></div><p id="error" class="bad" role="alert"></p></div></div><div><section class="slip" id="slip" aria-live="polite"><h2>Your file</h2><p id="waiting" class="note">Choose a picture and press "Make my file".</p><div id="result" hidden><p class="big good" id="total"></p><p id="say"></p><img id="out-img" alt="Your finished picture"><a id="save" class="button">Download JPG</a></div></section><div class="actions"><button type="button" id="share">Send on WhatsApp</button><button type="button" id="copy" class="soft">Copy result</button><button type="button" id="print" class="soft">Print</button></div></div></div><article><h2>Published limits</h2><table><tr><th>Upload</th><th>Limit</th><th>Source</th></tr>
+<tr><td>FPSC photo</td><td>Under 30 KB, JPG</td><td><a href="https://cp.fpsc.gov.pk/gr_one/Guidelines_for_Online_Application_Submission_FPSC_updated_09-09-2025.pdf">FPSC online application guidelines</a></td></tr>
+<tr><td>PPSC photo and CNIC front</td><td>Under 25 KB</td><td><a href="https://ppsc.gop.pk/Misc_Uploading/PPSC%20Online%20Application%20Procedure.pdf">PPSC online application procedure</a></td></tr></table>
+<p>PPSC's separate <a href="https://ppsc.gop.pk/Misc_Uploading/Photograph%20Guidelines.pdf">photograph guidelines</a> say up to 60 KB, with a white background. Staying under 25 KB satisfies both. Pixel sizes here are our suggestion, not a commission rule.</p>
+<h2>Get a readable CNIC picture</h2><ul><li>Lay the card flat on a dark cloth in daylight, flash off.</li><li>Hold the phone straight above it and tap to focus.</li><li>After resizing, zoom in and check that the small text is readable.</li></ul>
+<h2>Common questions</h2><details><summary>Is my picture uploaded?</summary><p>No. It is processed inside your browser.</p></details><details><summary>Can it change the background to white?</summary><p>No. Use a studio photo with a white background if the form asks for one.</p></details><details><summary>My form has a different limit.</summary><p>Choose "Any other form" and type the KB and pixel size from the instructions.</p></details>
+<p class="note">Checked 20 December 2026. The instructions in your job advertisement always come first.</p></article>
+</div>
+</main>
+<footer><div class="wrap"><a href="about.html">About</a><a href="privacy.html">Privacy policy</a><a href="../contact.html">Contact</a><a href="../index.html">Pakistan calculators</a>
+<p>Free, independent tools. Not connected to any government, court or commission. Results are estimates, not legal, medical or financial advice.</p></div></footer>
+<script src="fit.js?v=7023ae2a"></script><script src="tools.js?v=7023ae2a"></script>
+</body>
+</html>

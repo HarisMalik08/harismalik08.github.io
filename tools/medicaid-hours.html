@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Medicaid work requirement hours log (80 hours), free and private</title>
+<meta name="description" content="Free log for the US Medicaid 80-hour community engagement requirement starting 2027: check exemptions, track hours, print a monthly record.">
+<meta property="og:title" content="Medicaid work requirement hours log (80 hours), free and private">
+<meta property="og:description" content="Free log for the US Medicaid 80-hour community engagement requirement starting 2027: check exemptions, track hours, print a monthly record.">
+<link rel="canonical" href="https://harismalik08.github.io/tools/medicaid-hours.html">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="tools.css?v=7023ae2a">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4511324000799377" crossorigin="anonymous"></script>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="index.html">Parchi Tools</a><a href="eu-parcel-duty.html">EU parcel duty</a><a href="medicaid-hours.html" aria-current=page>Medicaid hours</a><a href="photo-resizer.html">Photo resizer</a><a href="electricity-2027.html">Bijli 2027</a></div></header>
+<main>
+<div class="hero"><div class="wrap"><h1>Keep your Medicaid: log your 80 hours</h1><p>From 2027 many adults on Medicaid must show 80 hours a month of work, study or service, or $580 in monthly income, unless exempt.</p></div></div>
+<div class="wrap">
+<div class="bench"><div class="panel"><h2>Add what you did</h2><form id="med" novalidate>
+<div class="row"><div><label for="day">Date</label><input id="day" type="date"></div><div><label for="hours">Hours</label><input id="hours" type="number" min="0.25" max="24" step="0.25" inputmode="decimal"></div></div>
+<label for="kind">Activity</label><select id="kind"><option>Paid work</option><option>Community service</option><option>Work program</option><option>School or training</option></select>
+<label for="where">Where (employer or organisation)</label><input id="where" maxlength="80" autocomplete="off">
+<div class="actions"><button>Add hours</button></div></form><p id="saved" class="bad" role="alert"></p>
+<div class="row"><div><label for="month">Month shown</label><input id="month" type="month"></div><div><label for="income">Income that month ($)</label><input id="income" type="number" min="0" inputmode="decimal"></div></div>
+<label class="check"><input type="checkbox" id="half">I was enrolled at least half-time in an education program</label></div><div><section class="slip" id="slip" aria-live="polite"><h2>This month</h2><p class="big" id="total"></p><div class="meter"><i id="bar"></i></div><p id="say"></p><table id="list"></table><p class="note">Self-recorded log. Attach pay stubs or a letter from the organisation.</p></section><div class="actions"><button type="button" id="share">Send on WhatsApp</button><button type="button" id="copy" class="soft">Copy result</button><button type="button" id="print" class="soft">Print</button></div></div></div><div class="actions"><button type="button" id="csv" class="soft">Download all entries (CSV)</button></div><h2>Check first: are you exempt?</h2><div class="panel" id="exempt"><label class="check"><input type="checkbox">I am under 19 or 65 or older</label><label class="check"><input type="checkbox">I am pregnant or covered for postpartum care</label><label class="check"><input type="checkbox">I care for a child aged 13 or under, or a disabled person</label><label class="check"><input type="checkbox">I am a veteran with a total disability rating</label><label class="check"><input type="checkbox">I am medically frail or have special medical needs</label><label class="check"><input type="checkbox">I am American Indian or Alaska Native</label><label class="check"><input type="checkbox">I am a former foster care youth</label><label class="check"><input type="checkbox">I already meet TANF work rules, or I am in a SNAP household and must follow SNAP work rules</label><label class="check"><input type="checkbox">I am in a drug or alcohol treatment program</label><label class="check"><input type="checkbox">I have Medicare or qualify through another Medicaid group</label><label class="check"><input type="checkbox">I am in, or recently left, jail or prison</label><p id="exempt-say" role="status"></p></div>
+<article><h2>The rule in short</h2>
+<p>It applies to non-pregnant adults aged 19 to 64 without Medicare who are in the Medicaid adult (expansion) group or certain waiver programs. CMS lists 43 states and DC as affected. States must generally start by 1 January 2027, and some started earlier.</p>
+<ul><li>80 hours a month of work, community service or a work program, or a mix that adds up to 80</li><li>or enrollment at least half-time in education</li><li>or monthly income of at least $580 (80 × the federal minimum wage)</li></ul>
+<p>Seasonal workers have a different calculation. If your state cannot verify that you comply, it must give you 30 days to show that you do, or that you are exempt.</p>
+<p class="warn">Your state decides how and when you report. This page does not send anything to anyone. Read every letter from your Medicaid office and answer before the date on it. States can also allow short-term hardship exceptions, for example during hospital care or a declared disaster.</p>
+<h2>Common questions</h2><details><summary>Is this an official form?</summary><p>No. It is a personal record to help you answer your state.</p></details><details><summary>Where is my log kept?</summary><p>Only in this browser on this device. Clearing browser data deletes it, so download a copy now and then.</p></details><details><summary>Do I need to tick every box that fits?</summary><p>The boxes are a quick screen. Your state decides whether an exemption applies and what proof it needs.</p></details>
+<p class="note">Sources: <a href="https://www.cms.gov/newsroom/fact-sheets/medicaid-community-engagement-requirement-certain-individuals-interim-final-rule-comment-period-cms">CMS fact sheet, 1 June 2026</a> and <a href="https://www.medicaid.gov/resources-for-states/working-families-tax-cut-legislation/community-engagement">Medicaid.gov</a>. Checked 20 December 2026.</p></article>
+</div>
+</main>
+<footer><div class="wrap"><a href="about.html">About</a><a href="privacy.html">Privacy policy</a><a href="../contact.html">Contact</a><a href="../index.html">Pakistan calculators</a>
+<p>Free, independent tools. Not connected to any government, court or commission. Results are estimates, not legal, medical or financial advice.</p></div></footer>
+<script src="logic.js?v=7023ae2a"></script><script src="tools.js?v=7023ae2a"></script>
+</body>
+</html>
